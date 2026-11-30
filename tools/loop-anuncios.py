@@ -6,8 +6,8 @@ F=np.load('F.npy').astype(np.float32)
 P,Q=26,160                      # extremos de pasada: el cepillo frena y vuelve
 seq=list(range(P,Q+1))+list(range(Q-1,P,-1))
 H,W=F.shape[1:]
-LINES=('¿CUÁNTOS','COMPRARON?')
-x0,x1,y0=226,476,203; slope=0.093; SS=4; GAP=8; FONT='Sprat-CondensedBold.otf'
+LINES=('META ADS',)
+x0,x1,y0=228,474,216; slope=0.093; SS=4; GAP=8; FONT='Sprat-CondensedBold.otf'
 def text_layer(lines):
     im=Image.new('L',(W*SS,H*SS),0); d=ImageDraw.Draw(im)
     bw=(x1-x0)*SS; y=y0*SS
@@ -16,6 +16,7 @@ def text_layer(lines):
         f=ImageFont.truetype(FONT,int(200*bw/(r-l))); l,tp,r,b=d.textbbox((0,0),t,font=f)
         d.text((x0*SS+(bw-(r-l))/2-l,y-tp),t,font=f,fill=255)
         y+=(b-tp)+GAP*SS
+    d.rectangle([x0*SS+bw*0.34,y+3*SS,x0*SS+bw*0.66,y+4.6*SS],fill=255)   # filete
     print('texto hasta y =',y/SS-GAP)
     a=np.asarray(im.resize((W,H),Image.LANCZOS),dtype=np.float32)/255
     M=np.float32([[1,0,0],[slope,1,-slope*x0]])
