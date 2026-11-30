@@ -156,21 +156,16 @@
   "credito": "C. Gessner, Historiae animalium, lib. IV (1558; ed. 1604). Dominio público, vía Smithsonian Libraries / Internet Archive."
  },
  {
-  "file": "servicio-anuncios.png",
-  "width": 700,
-  "height": 786,
-  "capas": {
-   "cartel": "servicio-anuncios-cartel.png",
-   "papel": "servicio-anuncios-papel.png"
-  },
-  "nombre": "L’Afficheur",
-  "autor": "Edme Bouchardon (dib.), grabado por el conde de Caylus y F. Joullain",
-  "anio": 1742,
-  "obra": "Études prises dans le bas peuple ou les Cris de Paris, 4.ª serie",
-  "pie": "El pegador de carteles · E. Bouchardon, Cris de Paris, 1742",
-  "url": "https://commons.wikimedia.org/wiki/File:%C3%89tudes_prises_dans_le_bas_peuple_ou_les_Cris_de_Paris_-_L%E2%80%99Afficheur.jpg",
-  "licencia": "Dominio público (1742). Ejemplar del Metropolitan Museum of Art (Open Access).",
-  "credito": "E. Bouchardon, L’Afficheur, Cris de Paris (1742). Dominio público, vía The Metropolitan Museum of Art / Wikimedia Commons. El texto del cartel es un agregado nuestro."
+  "file": "servicio-anuncios.jpg",
+  "film": "servicio-anuncios.mp4",
+  "width": 864,
+  "height": 1560,
+  "nombre": "El pegador de carteles",
+  "pie": "Lámina I · Así se anunciaba antes de Instagram",
+  "autor": "Ceto Studio",
+  "anio": 2026,
+  "licencia": "Ilustración y animación propias, generadas con IA (Google Flow) y tratadas por nosotros.",
+  "credito": "Ilustración propia."
  },
  {
   "file": "servicio-webs.png",

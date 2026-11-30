@@ -239,22 +239,13 @@ html.gl-on .hero [data-gl] .tw-c { -webkit-text-fill-color: transparent; }
 /* las láminas "se dibujan" al entrar en pantalla: un barrido de arriba abajo (scripts/app.ts pone .pre y después .in) */
 .plate.pre .plate-box { -webkit-mask: linear-gradient(180deg, #000 42%, transparent 58%) 0 100% / 100% 300% no-repeat; mask: linear-gradient(180deg, #000 42%, transparent 58%) 0 100% / 100% 300% no-repeat; transition: -webkit-mask-position 1.8s cubic-bezier(.45, 0, .2, 1), mask-position 1.8s cubic-bezier(.45, 0, .2, 1); }
 .plate.pre.in .plate-box { -webkit-mask-position: 0 0; mask-position: 0 0; }
-/* anuncios: el pegador pega el cartel, lo deja un momento y vuelve a empezar (loop de 3 s) */
-.pega .plate-img { image-rendering: auto; opacity: .5; }
-.pega .plate-img.lit { opacity: 1; }
-.pega-hoja { position: absolute; inset: 0; clip-path: inset(0 0 92% 0); }
-.pega-papel { position: absolute; inset: 0; background: var(--bg); -webkit-mask: var(--papel) center / 100% 100% no-repeat; mask: var(--papel) center / 100% 100% no-repeat; }
-.pega-hoja .plate-img:not(.lit) { position: absolute; inset: 0; }
-.plate.in .pega-hoja { animation: pega 3s cubic-bezier(.5, 0, .3, 1) .9s infinite; }
-@keyframes pega {
-  0% { clip-path: inset(0 0 92% 0); opacity: 1; }
-  48% { clip-path: inset(0 0 30% 0); opacity: 1; }
-  86% { clip-path: inset(0 0 30% 0); opacity: 1; }
-  98%, 100% { clip-path: inset(0 0 30% 0); opacity: 0; }
-}
+/* láminas animadas: el video es tinta blanca sobre negro; el filtro #tinta (index.astro) pasa la luminancia a transparencia */
+.defs { position: absolute; }
+.plate-box.film { width: min(100%, calc(74svh * var(--ar))); }
+.plate-box.film video { display: block; width: 100%; height: 100%; object-fit: cover; filter: url(#tinta); opacity: .9; }
+.zone-superficie .plates { justify-content: center; }
 @media (prefers-reduced-motion: reduce) {
   .plate.pre .plate-box { -webkit-mask: none; mask: none; }
-  .pega-hoja, .plate.in .pega-hoja { animation: none; clip-path: none; }
 }
 .plates.wide { display: block; }
 .plates.wide .plate-box { width: 100% !important; }

@@ -13,10 +13,11 @@ const plates: any[] = media('plates.json') ? JSON.parse(fs.readFileSync(path.joi
 const plate = (n: number | string) => plates.find((p) => p.file === (typeof n === 'number' ? `plate-${n}.png` : n));
 const cap = (p: any) => p.pie ? p.pie : `${p.nombreComun ? p.nombreComun[0].toUpperCase() + p.nombreComun.slice(1) + ' · ' : ''}${p.autor.split(' (')[0].replace('Albert C. L. G. ', 'A. ').replace('Ernst ', 'E. ')}, ${p.anio} · ${p.expedicion ? 'HMS Challenger' : 'Kunstformen der Natur'}, ${p.lamina.split(',')[0].split(' (')[0].replace('Pl.', 'lám.').replace('Tafel', 'lám.')}`;
 // Cada zona muestra un grabado antiguo del "antepasado" de su servicio: cartel (anuncios), imprenta (webs), telar de tarjetas (automatizaciones), autómata (IA).
-const zoneMedia: Record<string, { plates?: (number | string)[]; clip?: string }> = { superficie: { plates: ['servicio-anuncios.png'] }, luz: { plates: ['servicio-webs.png'] }, crepuscular: { plates: ['servicio-automatizaciones.png'] }, abismo: { plates: ['servicio-ia.png'] } };
+const zoneMedia: Record<string, { plates?: (number | string)[]; clip?: string }> = { superficie: { plates: ['servicio-anuncios.jpg'] }, luz: { plates: ['servicio-webs.png'] }, crepuscular: { plates: ['servicio-automatizaciones.png'] }, abismo: { plates: ['servicio-ia.png'] } };
 ---
 <Base page="home" depth={0}>
   <main>
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="tinta" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.965  0 0 0 0 0.97  0.2126 0.7152 0.0722 0 0" /></filter></svg>
     <svg class="intro-logo" viewBox={logo.viewBox} fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       {logo.strokes.map((d: string) => <path d={d} pathLength="1" />)}
     </svg>
@@ -70,14 +71,15 @@ const zoneMedia: Record<string, { plates?: (number | string)[]; clip?: string }>
                 <div class={`plates ${zoneMedia[z.id].plates!.length === 1 ? 'one' : ''}`}>
                   {zoneMedia[z.id].plates!.map(plate).filter(Boolean).map((p: any) => (
                     <figure class="plate">
-                      <div class={`plate-box ${p.capas ? 'pega' : ''}`} style={`width:${p.width}px;aspect-ratio:${p.width}/${p.height};--src:url(/media/${p.file})`}>
-                        <div class="plate-img"></div><div class="plate-img lit"></div>
-                        {p.capas && (
-                          <div class="pega-hoja" aria-hidden="true" style={`--src:url(/media/${p.capas.cartel});--papel:url(/media/${p.capas.papel})`}>
-                            <div class="pega-papel"></div><div class="plate-img"></div><div class="plate-img lit"></div>
-                          </div>
-                        )}
-                      </div>
+                      {p.film ? (
+                        <div class="plate-box film" style={`--ar:${(p.width / p.height).toFixed(4)};aspect-ratio:${p.width}/${p.height}`}>
+                          <video data-auto muted loop playsinline preload="none" poster={`/media/${p.file}`} src={`/media/${p.film}`} aria-label={p.nombre}></video>
+                        </div>
+                      ) : (
+                        <div class="plate-box" style={`width:${p.width}px;aspect-ratio:${p.width}/${p.height};--src:url(/media/${p.file})`}>
+                          <div class="plate-img"></div><div class="plate-img lit"></div>
+                        </div>
+                      )}
                       <figcaption><span><i>{p.nombre}</i>{cap(p)}</span></figcaption>
                     </figure>
                   ))}

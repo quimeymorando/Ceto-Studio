@@ -97,3 +97,7 @@ Desde 2026-11-27 cada zona muestra un grabado antiguo del "antepasado" de su ser
 Animación de anuncios: el grabado se separó en tres capas. `servicio-anuncios.png` es la escena sin cartel (la zona del cartel se rellenó con la trama de la pared tomada de la franja izquierda), `-papel.png` es la forma del cartel y `-cartel.png` su tinta. El texto original del cartel (portada de la 4.ª serie de los *Cris de Paris*) se borró salvo "AVIS", y se agregó "SE BUSCA gente que quiera comprar." en Sprat. En CSS el cartel se despliega de arriba abajo, queda pegado y se desvanece, en un loop de 3 s.
 
 Las láminas 1 a 6 y el grabado 7 ya no se muestran en la home; quedan en `public/media/` por si se usan en otras páginas. El grabado 8 (marineros sobre la ballena) sigue en «Lo que ya te pasó».
+
+### Cambio del 2026-11-30: anuncios pasa a ilustración y video propios
+
+El grabado de Bouchardon (`servicio-anuncios.png` y sus capas) se reemplazó por una ilustración generada con IA (Google Flow, imagen y video) a partir de nuestros prompts, sin obra de terceros. `servicio-anuncios.mp4` es un loop de 3 s repetido tres veces, uno por cartel («¿Cuánto invertiste?», «¿Cuántos escribieron?», «¿Cuántos compraron?»); `servicio-anuncios.jpg` es el cuadro de espera. El texto del cartel se compone en Sprat Condensed Bold y cambia siguiendo la brocha. El video va en tinta blanca sobre negro y el filtro SVG `#tinta` lo vuelve transparente en la página. Se regenera con `tools/loop-anuncios.py` (necesita los cuadros del video original en `F.npy`; ver el script).
