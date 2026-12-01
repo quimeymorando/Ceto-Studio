@@ -10,12 +10,14 @@ import path from 'node:path';
 const mdir = path.join(process.cwd(), 'public', 'media');
 const media = (f: string) => fs.existsSync(path.join(mdir, f));
 const plates: any[] = media('plates.json') ? JSON.parse(fs.readFileSync(path.join(mdir, 'plates.json'), 'utf8')) : [];
-const plate = (n: number) => plates.find((p) => p.file === `plate-${n}.png`);
+const plate = (n: number | string) => plates.find((p) => p.file === (typeof n === 'number' ? `plate-${n}.png` : n));
 const cap = (p: any) => p.pie ? p.pie : `${p.nombreComun ? p.nombreComun[0].toUpperCase() + p.nombreComun.slice(1) + ' · ' : ''}${p.autor.split(' (')[0].replace('Albert C. L. G. ', 'A. ').replace('Ernst ', 'E. ')}, ${p.anio} · ${p.expedicion ? 'HMS Challenger' : 'Kunstformen der Natur'}, ${p.lamina.split(',')[0].split(' (')[0].replace('Pl.', 'lám.').replace('Tafel', 'lám.')}`;
-const zoneMedia: Record<string, { plates?: number[]; clip?: string }> = { superficie: { plates: [2] }, luz: { plates: [6, 5] }, crepuscular: { plates: [7] }, abismo: { plates: [1] } };
+// Cada zona muestra un grabado antiguo del "antepasado" de su servicio: cartel (anuncios), imprenta (webs), telar de tarjetas (automatizaciones), autómata (IA).
+const zoneMedia: Record<string, { plates?: (number | string)[]; clip?: string }> = { superficie: { plates: ['servicio-anuncios.jpg'] }, luz: { plates: ['servicio-webs.jpg'] }, crepuscular: { plates: ['servicio-automatizaciones.jpg'] }, abismo: { plates: ['servicio-ia.jpg'] } };
 ---
 <Base page="home" depth={0}>
   <main>
+    <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="tinta" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.965  0 0 0 0 0.97  0.2126 0.7152 0.0722 0 0" /></filter></svg>
     <svg class="intro-logo" viewBox={logo.viewBox} fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       {logo.strokes.map((d: string) => <path d={d} pathLength="1" />)}
     </svg>
@@ -66,13 +68,19 @@ const zoneMedia: Record<string, { plates?: number[]; clip?: string }> = { superf
             </div>
             <div class="zone-media">
               {zoneMedia[z.id]?.plates && (
-                <div class={`plates ${zoneMedia[z.id].plates!.length === 1 ? 'one' : ''} ${z.id === 'crepuscular' ? 'wide' : ''}`}>
+                <div class={`plates ${zoneMedia[z.id].plates!.length === 1 ? 'one' : ''}`}>
                   {zoneMedia[z.id].plates!.map(plate).filter(Boolean).map((p: any) => (
                     <figure class="plate">
-                      <div class="plate-box" style={`width:${p.width}px;aspect-ratio:${p.width}/${p.height};--src:url(/media/${p.file})`}>
-                        <div class="plate-img"></div><div class="plate-img lit"></div>
-                      </div>
-                      <figcaption><span><i>{p.nombre}</i>{cap(p)}</span>{z.id === 'crepuscular' && <span class="plate-note">Cetus, en latín: monstruo marino, ballena. De ahí viene «cetáceo». Y también nuestro nombre.</span>}</figcaption>
+                      {p.film ? (
+                        <div class="plate-box film" style={`--ar:${(p.width / p.height).toFixed(4)};aspect-ratio:${p.width}/${p.height}`}>
+                          <video data-auto muted loop playsinline preload="none" poster={`/media/${p.file}`} src={`/media/${p.film}`} aria-label={p.nombre}></video>
+                        </div>
+                      ) : (
+                        <div class="plate-box" style={`width:${p.width}px;aspect-ratio:${p.width}/${p.height};--src:url(/media/${p.file})`}>
+                          <div class="plate-img"></div><div class="plate-img lit"></div>
+                        </div>
+                      )}
+                      <figcaption><span><i>{p.nombre}</i>{cap(p)}</span></figcaption>
                     </figure>
                   ))}
                 </div>

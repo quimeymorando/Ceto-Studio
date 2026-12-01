@@ -194,14 +194,7 @@ html.gl-on .hero [data-gl] .tw-c { -webkit-text-fill-color: transparent; }
   .zone-luz .zone-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
   .zone-luz .zone-media { order: -1; }
   .zone-luz .plates { justify-content: start; }
-  /* zona crepuscular: título a la izquierda y texto a la derecha, alineados por abajo; la ventana de observación cierra la zona a todo el ancho */
-  .zone-crepuscular .zone-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; row-gap: 0; }
-  .zone-crepuscular .zone-copy { display: contents; }
-  .zone-crepuscular .zone-pain { grid-column: 1; grid-row: 1 / span 2; align-self: end; font-size: clamp(40px, 5.5vw, 98px); }
-  .zone-crepuscular .zone-body { grid-column: 2; grid-row: 1; margin-top: 0; align-self: end; }
-  .zone-crepuscular .zone-svc { grid-column: 2; grid-row: 2; justify-self: start; margin-top: clamp(20px, 3vh, 30px); }
-  .zone-crepuscular .zone-media { grid-column: 1 / -1; grid-row: 3; margin-top: clamp(44px, 8vh, 96px); }
-  .zone-crepuscular .obs-view { aspect-ratio: 21 / 8; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
+  /* zona crepuscular: como la superficie, texto a la izquierda y lámina a la derecha */
 }
 /* abismo: todo al centro, como lo que entra en el haz de una linterna */
 .zone-abismo .zone-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; row-gap: clamp(24px, 5vh, 54px);
@@ -236,6 +229,17 @@ html.gl-on .hero [data-gl] .tw-c { -webkit-text-fill-color: transparent; }
 .plate-img { width: 100%; height: 100%; background: var(--fg); opacity: .4; image-rendering: pixelated; -webkit-mask: var(--src) center / 100% 100% no-repeat; mask: var(--src) center / 100% 100% no-repeat; }
 .plate-img.lit { position: absolute; inset: 0; opacity: 1; background: var(--foam); -webkit-mask: var(--src) center / 100% 100% no-repeat, radial-gradient(circle 190px at var(--mx, -999px) var(--my, -999px), #000 0, #000 35%, transparent 100%); mask: var(--src) center / 100% 100% no-repeat, radial-gradient(circle 190px at var(--mx, -999px) var(--my, -999px), #000 0, #000 35%, transparent 100%); -webkit-mask-composite: source-in; mask-composite: intersect; }
 /* grabados anchos (xilografías de Gessner, 1558): ocupan todo el ancho y el cursor los alumbra con un haz más grande */
+/* las láminas "se dibujan" al entrar en pantalla: un barrido de arriba abajo (scripts/app.ts pone .pre y después .in) */
+.plate.pre .plate-box { -webkit-mask: linear-gradient(180deg, #000 42%, transparent 58%) 0 100% / 100% 300% no-repeat; mask: linear-gradient(180deg, #000 42%, transparent 58%) 0 100% / 100% 300% no-repeat; transition: -webkit-mask-position 1.8s cubic-bezier(.45, 0, .2, 1), mask-position 1.8s cubic-bezier(.45, 0, .2, 1); }
+.plate.pre.in .plate-box { -webkit-mask-position: 0 0; mask-position: 0 0; }
+/* láminas animadas: el video es tinta blanca sobre negro; el filtro #tinta (index.astro) pasa la luminancia a transparencia */
+.defs { position: absolute; }
+.plate-box.film { width: min(100%, calc(74svh * var(--ar))); }
+.plate-box.film video { display: block; width: 100%; height: 100%; object-fit: cover; filter: url(#tinta); opacity: .9; }
+.zone-superficie .plates, .zone-crepuscular .plates { justify-content: center; }
+@media (prefers-reduced-motion: reduce) {
+  .plate.pre .plate-box { -webkit-mask: none; mask: none; }
+}
 .plates.wide { display: block; }
 .plates.wide .plate-box { width: 100% !important; }
 .plates.wide .plate-img { image-rendering: auto; opacity: .46; }

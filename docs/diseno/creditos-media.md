@@ -82,3 +82,59 @@ Xilografías de Conrad Gessner, *Historiae animalium*, liber IV: *De piscium & a
 Procesado: recorte de la figura, corrección del fondo del papel (manchas), reducción a 1240 px de ancho y umbral a 1 bit (blanco opaco = tinta, fondo transparente).
 
 Por qué estos grabados: *cetus* (del griego *kētos*) es «monstruo marino, ballena»; de ahí vienen «cetáceo» y el nombre del estudio. El video del sifonóforo (`clip-1`) ya no se usa en la home.
+
+## Grabados de servicios (`servicio-*.png`, metadatos en `plates.json`)
+
+Desde 2026-11-27 cada zona muestra un grabado antiguo del "antepasado" de su servicio, en lugar de animales marinos. Mismo tratamiento que las láminas: escala de grises, invertido, dither Atkinson a 1 bit, tinta blanca sobre transparente. Las imágenes se bajaron de Wikimedia Commons y se procesaron el 2026-11-27.
+
+| Archivo | Zona / servicio | Qué es | Autor / obra | URL de origen | Licencia |
+|---|---|---|---|---|---|
+| `servicio-anuncios.png` + `-cartel.png` + `-papel.png` (700×786) | Superficie · Anuncios en Meta | *L'Afficheur*, el pegador de carteles | E. Bouchardon (dib.), grab. conde de Caylus / F. Joullain, *Études prises dans le bas peuple ou les Cris de Paris*, 1742 | https://commons.wikimedia.org/wiki/File:%C3%89tudes_prises_dans_le_bas_peuple_ou_les_Cris_de_Paris_-_L%E2%80%99Afficheur.jpg | Dominio público. Ejemplar del Metropolitan Museum of Art (Open Access) |
+| `servicio-webs.png` (600×702) | Zona de luz · Webs y apps | *Der Buchdrucker*, taller de imprenta | Jost Amman, *Ständebuch*, 1568 | https://commons.wikimedia.org/wiki/File:Buchdrucker-1568.png | Dominio público |
+| `servicio-automatizaciones.png` (547×505) | Zona crepuscular · Automatizaciones | Telar Jacquard de doble cilindro | Richard Marsden, *Cotton Weaving*, 1895 | https://commons.wikimedia.org/wiki/File:Jacquard_134-Marsden.png | Dominio público |
+| `servicio-ia.png` (700×640) | Abismo · IA aplicada | El autómata ajedrecista de Kempelen ("el Turco"), con el operador escondido a la vista | J. F. zu Racknitz, *Ueber den Schachspieler des Herrn von Kempelen*, 1789 | https://commons.wikimedia.org/wiki/File:%E2%80%9CThe_Turk.%E2%80%9D_Engraving_in_Joseph_Friedrich_Racknitz,_Ueber_den_schachspieler_des_herrn_von_Kempelen_und_dessen_nachbildung_(2919837469).jpg | Dominio público. Ejemplar de la Library Company of Philadelphia |
+
+Animación de anuncios: el grabado se separó en tres capas. `servicio-anuncios.png` es la escena sin cartel (la zona del cartel se rellenó con la trama de la pared tomada de la franja izquierda), `-papel.png` es la forma del cartel y `-cartel.png` su tinta. El texto original del cartel (portada de la 4.ª serie de los *Cris de Paris*) se borró salvo "AVIS", y se agregó "SE BUSCA gente que quiera comprar." en Sprat. En CSS el cartel se despliega de arriba abajo, queda pegado y se desvanece, en un loop de 3 s.
+
+Las láminas 1 a 6 y el grabado 7 ya no se muestran en la home; quedan en `public/media/` por si se usan en otras páginas. El grabado 8 (marineros sobre la ballena) sigue en «Lo que ya te pasó».
+
+### Cambio del 2026-11-30: anuncios pasa a ilustración y video propios
+
+El grabado de Bouchardon (`servicio-anuncios.png` y sus capas) se reemplazó por una ilustración generada con IA (Google Flow, imagen y video) a partir de nuestros prompts, sin obra de terceros. `servicio-anuncios.mp4` es un loop de unos 11 s que usa 5,6 s del video original en ida y vuelta, entre dos puntos donde el cepillo frena, para que no se note el corte; `servicio-anuncios.jpg` es el cuadro de espera. El cartel lleva un solo texto fijo, «META ADS» (pedido de Cori, 2026-11-30), compuesto en Sprat Condensed Bold y tapado por la silueta del hombre y el cepillo cuando pasan por delante. El video va en tinta blanca sobre negro y el filtro SVG `#tinta` lo vuelve transparente en la página. Se regenera con `tools/loop-anuncios.py` (necesita los cuadros del video original en `F.npy`; ver el script).
+
+### Cambio del 2026-12-01: webs y apps pasa a ilustración y video propios
+
+El grabado de Jost Amman (`servicio-webs.png`) se reemplazó por una ilustración de una imprenta de mano generada con IA (Google Flow, imagen y video) a partir de nuestros prompts, sin obra de terceros. `servicio-webs.mp4` es un loop de unos 5 s: un tirón completo de la palanca en ida y vuelta, cortado donde la palanca queda quieta. `servicio-webs.jpg` es el cuadro de espera. Se regenera con `tools/loop-webs.py`.
+
+### Cambio del 2026-12-01: automatizaciones pasa a ilustración y video propios
+
+El telar de Marsden (`servicio-automatizaciones.png`) se reemplazó por una operadora de central telefónica de hacia 1900, generada con IA (Google Flow, imagen y video) a partir de nuestros prompts, sin obra de terceros. El concepto cambió porque la serie muestra a una persona haciendo a mano el oficio antiguo de cada servicio. `servicio-automatizaciones.mp4` es un loop de unos 5,5 s en ida y vuelta: la operadora lleva las manos a los cables y vuelve. `servicio-automatizaciones.jpg` es el cuadro de espera. Se regenera con `tools/loop-automatizaciones.py`.
+
+### Cambio del 2026-12-01: pegador nuevo en anuncios
+
+La ilustración del pegador se rehízo: imagen generada con ChatGPT y animada con Google Flow, siempre con nuestros prompts y sin obra de terceros. Esta toma tiene mucho sombreado, así que en vez de invertir la luminancia (quedaba como un negativo fotográfico) el tratamiento se queda solo con las líneas. Lo que no se mueve se fija con la mediana en el tiempo, para quitar el parpadeo y aliviar el archivo. El video casi cierra sobre sí mismo: loop directo de unos 7 s con un fundido corto. Cartel: «META ADS». Se regenera con `tools/loop-anuncios.py`.
+
+### Cambio del 2026-12-01: operadora nueva en automatizaciones
+
+La operadora se rehízo con imagen de ChatGPT y video de Google Flow, con nuestros prompts y sin obra de terceros. En el video los cables aparecen y se reacomodan solos; el único tramo limpio es cuando enchufa la clavija, y el loop (unos 4 s) recorre ese tramo en ida y vuelta con una curva suave. Mismo tratamiento de solo líneas que el pegador. Se regenera con `tools/loop-automatizaciones.py`.
+
+### Cambio del 2026-12-01: imprentero nuevo en webs y apps
+
+El imprentero se rehízo con imagen de ChatGPT y video de Google Flow, con nuestros prompts y sin obra de terceros, para emparejar el trazo con el pegador y la operadora. En el video, después del primer tirón de la palanca la imagen se emborrona y cambian las manos; el loop (3,5 s) recorre solo ese primer tirón en ida y vuelta con una curva suave. Mismo tratamiento de solo líneas. Se regenera con `tools/loop-webs.py`.
+
+### Cambio del 2026-12-01: IA pasa a ilustración y video propios (el escribiente)
+
+El autómata ajedrecista de Racknitz (`servicio-ia.png`, eliminado) se reemplazó por un escribiente que contesta cartas a la luz de una vela, con imagen de ChatGPT y video de Google Flow, con nuestros prompts y sin obra de terceros. Sigue la regla de la serie: una persona haciendo a mano el oficio antiguo del servicio. En el video, cuando va al tintero la pluma desaparece y cambia de mano; el loop (3,75 s) usa solo el tramo en que escribe, en ida y vuelta. `servicio-ia.jpg` es el cuadro de espera. Se regenera con `tools/loop-ia.py`.
+
+### Cambio del 2026-12-01: tinta estable en las cuatro láminas
+
+En los cuatro videos las líneas del sombreado aparecían y desaparecían. Había dos causas. Una era nuestra: para frenar el loop se fundían dos cuadros del video, y a mitad del fundido el rayado fino se borraba. La otra viene del video de Flow, que redibuja el sombreado fino en cada cuadro. Ahora los cuatro loops comparten `tools/tinta.py`: la tinta de cada cuadro se promedia con la de sus vecinos alineados por flujo óptico (lo que persiste queda nítido, lo que cambia se vuelve un tono parejo), lo quieto sale de la mediana en el tiempo, y los tiempos intermedios se hacen desplazando el cuadro más cercano en vez de fundir dos. Los loops de ida y vuelta van a velocidad pareja y frenan solo en los extremos.
+
+- Anuncios: «META ADS» pasa a estar centrado entre los dos bordes del afiche (antes estaba corrido a la derecha). Queda algo más chico porque a la izquierda están los dedos que sostienen el papel. 7,2 s.
+- Webs: el mismo tirón de palanca, a media velocidad. 5,5 s.
+- Automatizaciones: el mismo tramo en que enchufa la clavija. 5,9 s.
+- IA: el loop pasa de 3,75 s a 7,25 s. Ahora el escribiente escribe, lleva la pluma al tintero, la moja y vuelve (cuadros 116 a 188 del video, que es la mitad donde la pluma no desaparece).
+
+### Cambio del 2026-12-01: afiche con título y logos
+
+A pedido de Quimi y Cori el afiche del pegador pasa de «META ADS» a un bloque de título «ANUNCIE AQUÍ / ADS» con filetes, y debajo, en la franja derecha del papel, los logos de Instagram, Facebook, TikTok y Google. Los logos son un dibujo propio simplificado en línea blanca (`tools/afiche.py`), no los archivos oficiales de cada marca; se usan solo para indicar dónde se publican los anuncios. El hombre y el cepillo los tapan al pasar por delante, igual que al título.
