@@ -109,3 +109,7 @@ El grabado de Jost Amman (`servicio-webs.png`) se reemplazó por una ilustració
 ### Cambio del 2026-12-01: automatizaciones pasa a ilustración y video propios
 
 El telar de Marsden (`servicio-automatizaciones.png`) se reemplazó por una operadora de central telefónica de hacia 1900, generada con IA (Google Flow, imagen y video) a partir de nuestros prompts, sin obra de terceros. El concepto cambió porque la serie muestra a una persona haciendo a mano el oficio antiguo de cada servicio. `servicio-automatizaciones.mp4` es un loop de unos 5,5 s en ida y vuelta: la operadora lleva las manos a los cables y vuelve. `servicio-automatizaciones.jpg` es el cuadro de espera. Se regenera con `tools/loop-automatizaciones.py`.
+
+### Cambio del 2026-12-01: pegador nuevo en anuncios
+
+La ilustración del pegador se rehízo: imagen generada con ChatGPT y animada con Google Flow, siempre con nuestros prompts y sin obra de terceros. Esta toma tiene mucho sombreado, así que en vez de invertir la luminancia (quedaba como un negativo fotográfico) el tratamiento se queda solo con las líneas. Lo que no se mueve se fija con la mediana en el tiempo, para quitar el parpadeo y aliviar el archivo. El video casi cierra sobre sí mismo: loop directo de unos 7 s con un fundido corto. Cartel: «META ADS». Se regenera con `tools/loop-anuncios.py`.

@@ -158,13 +158,13 @@
  {
   "file": "servicio-anuncios.jpg",
   "film": "servicio-anuncios.mp4",
-  "width": 864,
-  "height": 1560,
+  "width": 720,
+  "height": 1392,
   "nombre": "El pegador de carteles",
   "pie": "Lámina I · Así se anunciaba antes de Instagram",
   "autor": "Ceto Studio",
   "anio": 2026,
-  "licencia": "Ilustración y animación propias, generadas con IA (Google Flow) y tratadas por nosotros.",
+  "licencia": "Ilustración y animación propias, generadas con IA (imagen con ChatGPT, video con Google Flow) y tratadas por nosotros.",
   "credito": "Ilustración propia."
  },
  {
