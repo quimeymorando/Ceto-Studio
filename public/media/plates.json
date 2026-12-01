@@ -180,17 +180,16 @@
   "credito": "Ilustración propia."
  },
  {
-  "file": "servicio-automatizaciones.png",
-  "width": 547,
-  "height": 505,
-  "nombre": "Telar Jacquard de doble cilindro",
-  "autor": "Richard Marsden",
-  "anio": 1895,
-  "obra": "Cotton Weaving: Its Development, Principles, and Practice",
-  "pie": "Telar de tarjetas perforadas · R. Marsden, Cotton Weaving, 1895",
-  "url": "https://commons.wikimedia.org/wiki/File:Jacquard_134-Marsden.png",
-  "licencia": "Dominio público (1895).",
-  "credito": "R. Marsden, Cotton Weaving (1895), telar Jacquard. Dominio público, vía Wikimedia Commons."
+  "file": "servicio-automatizaciones.jpg",
+  "film": "servicio-automatizaciones.mp4",
+  "width": 900,
+  "height": 1530,
+  "nombre": "La operadora",
+  "pie": "Lámina III · Así se conectaba antes de las apps",
+  "autor": "Ceto Studio",
+  "anio": 2026,
+  "licencia": "Ilustración y animación propias, generadas con IA (Google Flow) y tratadas por nosotros.",
+  "credito": "Ilustración propia."
  },
  {
   "file": "servicio-ia.png",

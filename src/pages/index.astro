@@ -13,7 +13,7 @@ const plates: any[] = media('plates.json') ? JSON.parse(fs.readFileSync(path.joi
 const plate = (n: number | string) => plates.find((p) => p.file === (typeof n === 'number' ? `plate-${n}.png` : n));
 const cap = (p: any) => p.pie ? p.pie : `${p.nombreComun ? p.nombreComun[0].toUpperCase() + p.nombreComun.slice(1) + ' · ' : ''}${p.autor.split(' (')[0].replace('Albert C. L. G. ', 'A. ').replace('Ernst ', 'E. ')}, ${p.anio} · ${p.expedicion ? 'HMS Challenger' : 'Kunstformen der Natur'}, ${p.lamina.split(',')[0].split(' (')[0].replace('Pl.', 'lám.').replace('Tafel', 'lám.')}`;
 // Cada zona muestra un grabado antiguo del "antepasado" de su servicio: cartel (anuncios), imprenta (webs), telar de tarjetas (automatizaciones), autómata (IA).
-const zoneMedia: Record<string, { plates?: (number | string)[]; clip?: string }> = { superficie: { plates: ['servicio-anuncios.jpg'] }, luz: { plates: ['servicio-webs.jpg'] }, crepuscular: { plates: ['servicio-automatizaciones.png'] }, abismo: { plates: ['servicio-ia.png'] } };
+const zoneMedia: Record<string, { plates?: (number | string)[]; clip?: string }> = { superficie: { plates: ['servicio-anuncios.jpg'] }, luz: { plates: ['servicio-webs.jpg'] }, crepuscular: { plates: ['servicio-automatizaciones.jpg'] }, abismo: { plates: ['servicio-ia.png'] } };
 ---
 <Base page="home" depth={0}>
   <main>

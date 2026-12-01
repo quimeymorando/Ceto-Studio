@@ -105,3 +105,7 @@ El grabado de Bouchardon (`servicio-anuncios.png` y sus capas) se reemplazó por
 ### Cambio del 2026-12-01: webs y apps pasa a ilustración y video propios
 
 El grabado de Jost Amman (`servicio-webs.png`) se reemplazó por una ilustración de una imprenta de mano generada con IA (Google Flow, imagen y video) a partir de nuestros prompts, sin obra de terceros. `servicio-webs.mp4` es un loop de unos 5 s: un tirón completo de la palanca en ida y vuelta, cortado donde la palanca queda quieta. `servicio-webs.jpg` es el cuadro de espera. Se regenera con `tools/loop-webs.py`.
+
+### Cambio del 2026-12-01: automatizaciones pasa a ilustración y video propios
+
+El telar de Marsden (`servicio-automatizaciones.png`) se reemplazó por una operadora de central telefónica de hacia 1900, generada con IA (Google Flow, imagen y video) a partir de nuestros prompts, sin obra de terceros. El concepto cambió porque la serie muestra a una persona haciendo a mano el oficio antiguo de cada servicio. `servicio-automatizaciones.mp4` es un loop de unos 5,5 s en ida y vuelta: la operadora lleva las manos a los cables y vuelve. `servicio-automatizaciones.jpg` es el cuadro de espera. Se regenera con `tools/loop-automatizaciones.py`.
