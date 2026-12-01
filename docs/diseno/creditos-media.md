@@ -113,3 +113,7 @@ El telar de Marsden (`servicio-automatizaciones.png`) se reemplazó por una oper
 ### Cambio del 2026-12-01: pegador nuevo en anuncios
 
 La ilustración del pegador se rehízo: imagen generada con ChatGPT y animada con Google Flow, siempre con nuestros prompts y sin obra de terceros. Esta toma tiene mucho sombreado, así que en vez de invertir la luminancia (quedaba como un negativo fotográfico) el tratamiento se queda solo con las líneas. Lo que no se mueve se fija con la mediana en el tiempo, para quitar el parpadeo y aliviar el archivo. El video casi cierra sobre sí mismo: loop directo de unos 7 s con un fundido corto. Cartel: «META ADS». Se regenera con `tools/loop-anuncios.py`.
+
+### Cambio del 2026-12-01: operadora nueva en automatizaciones
+
+La operadora se rehízo con imagen de ChatGPT y video de Google Flow, con nuestros prompts y sin obra de terceros. En el video los cables aparecen y se reacomodan solos; el único tramo limpio es cuando enchufa la clavija, y el loop (unos 4 s) recorre ese tramo en ida y vuelta con una curva suave. Mismo tratamiento de solo líneas que el pegador. Se regenera con `tools/loop-automatizaciones.py`.
