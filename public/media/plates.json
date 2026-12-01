@@ -168,17 +168,16 @@
   "credito": "Ilustración propia."
  },
  {
-  "file": "servicio-webs.png",
-  "width": 600,
-  "height": 702,
-  "nombre": "Der Buchdrucker",
-  "autor": "Jost Amman",
-  "anio": 1568,
-  "obra": "Eygentliche Beschreibung aller Stände auff Erden (Ständebuch), texto de Hans Sachs",
-  "pie": "La imprenta · J. Amman, Ständebuch, 1568",
-  "url": "https://commons.wikimedia.org/wiki/File:Buchdrucker-1568.png",
-  "licencia": "Dominio público (1568).",
-  "credito": "J. Amman, Der Buchdrucker, Ständebuch (1568). Dominio público, vía Wikimedia Commons."
+  "file": "servicio-webs.jpg",
+  "film": "servicio-webs.mp4",
+  "width": 900,
+  "height": 990,
+  "nombre": "La imprenta",
+  "pie": "Lámina II · Así se publicaba antes de internet",
+  "autor": "Ceto Studio",
+  "anio": 2026,
+  "licencia": "Ilustración y animación propias, generadas con IA (Google Flow) y tratadas por nosotros.",
+  "credito": "Ilustración propia."
  },
  {
   "file": "servicio-automatizaciones.png",
