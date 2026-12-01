@@ -134,3 +134,7 @@ En los cuatro videos las líneas del sombreado aparecían y desaparecían. Habí
 - Webs: el mismo tirón de palanca, a media velocidad. 5,5 s.
 - Automatizaciones: el mismo tramo en que enchufa la clavija. 5,9 s.
 - IA: el loop pasa de 3,75 s a 7,25 s. Ahora el escribiente escribe, lleva la pluma al tintero, la moja y vuelve (cuadros 116 a 188 del video, que es la mitad donde la pluma no desaparece).
+
+### Cambio del 2026-12-01: afiche con título y logos
+
+A pedido de Quimi y Cori el afiche del pegador pasa de «META ADS» a un bloque de título «ANUNCIE AQUÍ / ADS» con filetes, y debajo, en la franja derecha del papel, los logos de Instagram, Facebook, TikTok y Google. Los logos son un dibujo propio simplificado en línea blanca (`tools/afiche.py`), no los archivos oficiales de cada marca; se usan solo para indicar dónde se publican los anuncios. El hombre y el cepillo los tapan al pasar por delante, igual que al título.

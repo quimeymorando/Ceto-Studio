@@ -1,9 +1,10 @@
 # Loop del pegador (anuncios). Toma de ChatGPT (imagen) + Google Flow (video).
 # El video casi cierra sobre sí mismo: el loop va directo y en los últimos cuadros se acerca al
-# comienzo siguiendo el movimiento. El cartel lleva un texto fijo, centrado en el afiche.
+# comienzo siguiendo el movimiento. El cartel lleva un título fijo, centrado en el afiche, y los logos de las redes.
+# Uso: python3 loop-anuncios.py [anuncie-ads|se-buscan|anuncie|hoy|meta-ads]
 # Entrada: F.npy con los cuadros en gris del video original (720x1280, 24 fps) y la fuente Sprat.
-import numpy as np, cv2
-from PIL import Image, ImageDraw, ImageFont
+import sys, numpy as np, cv2
+from afiche import capa, logos, OPC
 from tinta import estable, fundir, guardar, lp, ell
 F=np.load('F.npy'); H,W=F.shape[1:]
 S,N,X=8,172,8                   # inicio, largo del loop, cuadros de cierre
@@ -15,26 +16,14 @@ for i in range(N):
     if i>=N-X:
         w=(i-(N-X)+1)/(X+1); ink=fundir(ink,out[S+i-N],w,u8(S+i),u8(S+i-N)); g=(1-w)*g+w*F[S+i-N]
     loop.append((ink,g))
-# Texto del cartel. El afiche va de x=278 a x=607 y su borde de arriba cae hacia la izquierda;
-# el texto queda centrado entre los dos bordes, a la derecha de los dedos que lo sostienen.
-LINES=('META ADS',)
-x0,x1,y0=354,530,122; slope=-0.076; SS=4; GAP=8; FONT='Sprat-CondensedBold.otf'
-def text_layer(lines):
-    im=Image.new('L',(W*SS,H*SS),0); d=ImageDraw.Draw(im)
-    bw=(x1-x0)*SS; y=y0*SS
-    for t in lines:
-        f=ImageFont.truetype(FONT,200); l,tp,r,b=d.textbbox((0,0),t,font=f)
-        f=ImageFont.truetype(FONT,int(200*bw/(r-l))); l,tp,r,b=d.textbbox((0,0),t,font=f)
-        d.text((x0*SS+(bw-(r-l))/2-l,y-tp),t,font=f,fill=255)
-        y+=(b-tp)+GAP*SS
-    d.rectangle([x0*SS+bw*0.34,y+3*SS,x0*SS+bw*0.66,y+4.6*SS],fill=255)   # filete
-    a=np.asarray(im.resize((W,H),Image.LANCZOS),dtype=np.float32)/255
-    xc=(x0+x1)/2
-    a=cv2.warpAffine(a,np.float32([[1,0,0],[slope,1,-slope*xc]]),(W,H),flags=cv2.INTER_LINEAR)
-    rng=np.random.default_rng(7)                      # grano de tinta impresa
-    g=cv2.GaussianBlur(rng.random((H,W)).astype(np.float32),(0,0),1.2); g=(g-g.min())/(g.max()-g.min())
-    return cv2.GaussianBlur(a,(0,0),0.45)*(0.86+0.14*g)
-T=text_layer(LINES)
+# Texto del cartel, compuesto como afiche de época (ver afiche.py). El afiche va de x=278 a x=607 y
+# su borde de arriba cae hacia la izquierda; el bloque queda centrado entre los dos bordes, a la
+# derecha de los dedos que lo sostienen y por encima de la cabeza del pegador.
+# Los logos van en la franja derecha del afiche, que es el único papel limpio que el pegador deja a la vista.
+TEXTO=sys.argv[1] if len(sys.argv)>1 else 'anuncie-ads'
+slope=-0.076
+T,_=capa(OPC[TEXTO],H,W,354,530,117,slope)
+T=np.maximum(T,0.9*logos(H,W,556,(296,364,432,500),46))
 yy,xx=np.mgrid[0:H,0:W]
 inside=((xx>283)&(xx<602)&(yy>116+slope*(xx-279))&(yy<690)).astype(np.uint8)
 def occ(f):                      # silueta de lo que tapa el cartel (hombre y cepillo)
