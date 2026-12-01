@@ -125,3 +125,12 @@ El imprentero se rehízo con imagen de ChatGPT y video de Google Flow, con nuest
 ### Cambio del 2026-12-01: IA pasa a ilustración y video propios (el escribiente)
 
 El autómata ajedrecista de Racknitz (`servicio-ia.png`, eliminado) se reemplazó por un escribiente que contesta cartas a la luz de una vela, con imagen de ChatGPT y video de Google Flow, con nuestros prompts y sin obra de terceros. Sigue la regla de la serie: una persona haciendo a mano el oficio antiguo del servicio. En el video, cuando va al tintero la pluma desaparece y cambia de mano; el loop (3,75 s) usa solo el tramo en que escribe, en ida y vuelta. `servicio-ia.jpg` es el cuadro de espera. Se regenera con `tools/loop-ia.py`.
+
+### Cambio del 2026-12-01: tinta estable en las cuatro láminas
+
+En los cuatro videos las líneas del sombreado aparecían y desaparecían. Había dos causas. Una era nuestra: para frenar el loop se fundían dos cuadros del video, y a mitad del fundido el rayado fino se borraba. La otra viene del video de Flow, que redibuja el sombreado fino en cada cuadro. Ahora los cuatro loops comparten `tools/tinta.py`: la tinta de cada cuadro se promedia con la de sus vecinos alineados por flujo óptico (lo que persiste queda nítido, lo que cambia se vuelve un tono parejo), lo quieto sale de la mediana en el tiempo, y los tiempos intermedios se hacen desplazando el cuadro más cercano en vez de fundir dos. Los loops de ida y vuelta van a velocidad pareja y frenan solo en los extremos.
+
+- Anuncios: «META ADS» pasa a estar centrado entre los dos bordes del afiche (antes estaba corrido a la derecha). Queda algo más chico porque a la izquierda están los dedos que sostienen el papel. 7,2 s.
+- Webs: el mismo tirón de palanca, a media velocidad. 5,5 s.
+- Automatizaciones: el mismo tramo en que enchufa la clavija. 5,9 s.
+- IA: el loop pasa de 3,75 s a 7,25 s. Ahora el escribiente escribe, lleva la pluma al tintero, la moja y vuelve (cuadros 116 a 188 del video, que es la mitad donde la pluma no desaparece).
