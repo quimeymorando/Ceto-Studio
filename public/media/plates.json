@@ -170,13 +170,13 @@
  {
   "file": "servicio-webs.jpg",
   "film": "servicio-webs.mp4",
-  "width": 900,
-  "height": 990,
+  "width": 792,
+  "height": 968,
   "nombre": "La imprenta",
   "pie": "Lámina II · Así se publicaba antes de internet",
   "autor": "Ceto Studio",
   "anio": 2026,
-  "licencia": "Ilustración y animación propias, generadas con IA (Google Flow) y tratadas por nosotros.",
+  "licencia": "Ilustración y animación propias, generadas con IA (imagen con ChatGPT, video con Google Flow) y tratadas por nosotros.",
   "credito": "Ilustración propia."
  },
  {
@@ -192,16 +192,15 @@
   "credito": "Ilustración propia."
  },
  {
-  "file": "servicio-ia.png",
-  "width": 700,
-  "height": 640,
-  "nombre": "Der Schachspieler",
-  "autor": "Joseph Friedrich zu Racknitz",
-  "anio": 1789,
-  "obra": "Ueber den Schachspieler des Herrn von Kempelen und dessen Nachbildung",
-  "pie": "El autómata ajedrecista de Kempelen, con su operador a la vista · J. F. zu Racknitz, 1789",
-  "url": "https://commons.wikimedia.org/wiki/File:%E2%80%9CThe_Turk.%E2%80%9D_Engraving_in_Joseph_Friedrich_Racknitz,_Ueber_den_schachspieler_des_herrn_von_Kempelen_und_dessen_nachbildung_(2919837469).jpg",
-  "licencia": "Dominio público (1789). Ejemplar de la Library Company of Philadelphia, sin restricciones conocidas.",
-  "credito": "J. F. zu Racknitz, Ueber den Schachspieler des Herrn von Kempelen (1789). Dominio público, vía Library Company of Philadelphia / Wikimedia Commons."
+  "file": "servicio-ia.jpg",
+  "film": "servicio-ia.mp4",
+  "width": 792,
+  "height": 1024,
+  "nombre": "El escribiente",
+  "pie": "Lámina IV · Así se contestaba antes de la IA",
+  "autor": "Ceto Studio",
+  "anio": 2026,
+  "licencia": "Ilustración y animación propias, generadas con IA (imagen con ChatGPT, video con Google Flow) y tratadas por nosotros.",
+  "credito": "Ilustración propia."
  }
 ]

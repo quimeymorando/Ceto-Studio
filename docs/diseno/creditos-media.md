@@ -117,3 +117,11 @@ La ilustración del pegador se rehízo: imagen generada con ChatGPT y animada co
 ### Cambio del 2026-12-01: operadora nueva en automatizaciones
 
 La operadora se rehízo con imagen de ChatGPT y video de Google Flow, con nuestros prompts y sin obra de terceros. En el video los cables aparecen y se reacomodan solos; el único tramo limpio es cuando enchufa la clavija, y el loop (unos 4 s) recorre ese tramo en ida y vuelta con una curva suave. Mismo tratamiento de solo líneas que el pegador. Se regenera con `tools/loop-automatizaciones.py`.
+
+### Cambio del 2026-12-01: imprentero nuevo en webs y apps
+
+El imprentero se rehízo con imagen de ChatGPT y video de Google Flow, con nuestros prompts y sin obra de terceros, para emparejar el trazo con el pegador y la operadora. En el video, después del primer tirón de la palanca la imagen se emborrona y cambian las manos; el loop (3,5 s) recorre solo ese primer tirón en ida y vuelta con una curva suave. Mismo tratamiento de solo líneas. Se regenera con `tools/loop-webs.py`.
+
+### Cambio del 2026-12-01: IA pasa a ilustración y video propios (el escribiente)
+
+El autómata ajedrecista de Racknitz (`servicio-ia.png`, eliminado) se reemplazó por un escribiente que contesta cartas a la luz de una vela, con imagen de ChatGPT y video de Google Flow, con nuestros prompts y sin obra de terceros. Sigue la regla de la serie: una persona haciendo a mano el oficio antiguo del servicio. En el video, cuando va al tintero la pluma desaparece y cambia de mano; el loop (3,75 s) usa solo el tramo en que escribe, en ida y vuelta. `servicio-ia.jpg` es el cuadro de espera. Se regenera con `tools/loop-ia.py`.
